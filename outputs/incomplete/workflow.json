@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0",
+  "company": "SYNEREX AX Sales Lab",
+  "mode": "demo",
+  "llm_called": false,
+  "llm_call_count": 0,
+  "fictional_data": true,
+  "human_approval": "pending",
+  "external_send": false,
+  "input_sha256": "d1f51671a5082b3b428646a5d60216df16d9f7c1aba00cae8bcb82675962bb19",
+  "input": {
+    "customer": "가상 고객 B",
+    "project": "로봇 위치 추정 상담",
+    "quantity": 5,
+    "environment": "mixed",
+    "notes": "예산, 정확도, 인터페이스, 납기 정보가 없는 예시"
+  },
+  "stages": {
+    "intake": {
+      "status": "blocked",
+      "normalized_request": {
+        "customer": "가상 고객 B",
+        "project": "로봇 위치 추정 상담",
+        "quantity": 5,
+        "environment": "mixed",
+        "notes": "예산, 정확도, 인터페이스, 납기 정보가 없는 예시"
+      },
+      "missing_fields": [
+        "budget_krw",
+        "target_accuracy_cm",
+        "interface",
+        "delivery_weeks"
+      ],
+      "questions": [
+        "공급가 기준 예산은 얼마인가요?",
+        "목표 정확도는 몇 cm인가요?",
+        "연동 인터페이스는 UART 또는 USB 중 무엇인가요?",
+        "희망 납기는 몇 주인가요?"
+      ],
+      "evidence": [
+        "input.customer",
+        "input.project",
+        "input.quantity",
+        "input.environment"
+      ],
+      "notice": "정확도와 납기는 고객의 희망조건이며 공급자의 보장값이 아니다."
+    },
+    "technical": {
+      "status": "blocked",
+      "reason": "필수 고객정보를 먼저 확인해야 합니다.",
+      "items": [],
+      "evidence": [
+        "intake.missing_fields"
+      ]
+    },
+    "finance": {
+      "status": "blocked",
+      "reason": "검토 가능한 기술구성이 없어 견적 계산을 보류했습니다.",
+      "lines": [],
+      "evidence": [
+        "technical.status"
+      ]
+    },
+    "proposal": {
+      "status": "blocked",
+      "customer": "가상 고객 B",
+      "project": "로봇 위치 추정 상담",
+      "scope": "가상 GNSS 구성요소와 시제품 통합 및 현장검증 지원",
+      "quantity": 5,
+      "quote_subtotal_krw": null,
+      "quote_total_krw": null,
+      "exclusions": [
+        "보정정보 서비스 이용료",
+        "양산 및 인증 비용",
+        "실제 현장 성능과 납기 확약"
+      ],
+      "next_action": "누락정보 및 기술조건 확인 후 담당자의 검토와 승인을 요청한다.",
+      "approval": "pending",
+      "external_send": false,
+      "evidence": [
+        "intake.normalized_request",
+        "technical.items",
+        "technical.questions",
+        "finance.lines"
+      ]
+    },
+    "review": {
+      "status": "needs_revision",
+      "checks": [
+        {
+          "name": "필수 입력 확보",
+          "passed": false
+        },
+        {
+          "name": "카탈로그 내 구성 후보 존재",
+          "passed": false
+        },
+        {
+          "name": "공급가 예산 충족",
+          "passed": false
+        },
+        {
+          "name": "금액 산술 일치",
+          "passed": false
+        },
+        {
+          "name": "사람 승인 대기",
+          "passed": true
+        },
+        {
+          "name": "외부발송 없음",
+          "passed": true
+        }
+      ],
+      "human_approval": "pending",
+      "performance_validation": "pending",
+      "questions": [
+        "공급가 기준 예산은 얼마인가요?",
+        "목표 정확도는 몇 cm인가요?",
+        "연동 인터페이스는 UART 또는 USB 중 무엇인가요?",
+        "희망 납기는 몇 주인가요?",
+        "필수 고객정보를 먼저 확인해야 합니다."
+      ],
+      "evidence": [
+        "intake",
+        "technical",
+        "finance",
+        "proposal"
+      ],
+      "notice": "자동검사는 입력 누락, 예산, 산술과 승인상태를 확인한다. 실제 제품 적합성과 AI 의견의 사실성은 담당자가 별도 검토한다."
+    }
+  },
+  "handoffs": [
+    {
+      "from": "customer",
+      "to": "intake",
+      "status": "blocked",
+      "artifact": "01_intake.md",
+      "evidence": [
+        "input.customer",
+        "input.project",
+        "input.quantity",
+        "input.environment"
+      ]
+    },
+    {
+      "from": "intake",
+      "to": "technical",
+      "status": "blocked",
+      "artifact": "02_technical.md",
+      "evidence": [
+        "intake.missing_fields"
+      ]
+    },
+    {
+      "from": "technical",
+      "to": "finance",
+      "status": "blocked",
+      "artifact": "03_finance.md",
+      "evidence": [
+        "technical.status"
+      ]
+    },
+    {
+      "from": "finance",
+      "to": "proposal",
+      "status": "blocked",
+      "artifact": "04_proposal.md",
+      "evidence": [
+        "intake.normalized_request",
+        "technical.items",
+        "technical.questions",
+        "finance.lines"
+      ]
+    },
+    {
+      "from": "proposal",
+      "to": "review",
+      "status": "needs_revision",
+      "artifact": "05_review.md",
+      "evidence": [
+        "intake",
+        "technical",
+        "finance",
+        "proposal"
+      ]
+    }
+  ],
+  "status": "needs_information",
+  "notice": "demo는 규칙 기반 오케스트레이션 시연이며 실제 AI를 호출하지 않는다."
+}
