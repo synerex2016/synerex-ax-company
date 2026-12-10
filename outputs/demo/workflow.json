@@ -1,0 +1,273 @@
+{
+  "schema_version": "1.0",
+  "company": "SYNEREX AX Sales Lab",
+  "mode": "demo",
+  "llm_called": false,
+  "llm_call_count": 0,
+  "fictional_data": true,
+  "human_approval": "pending",
+  "external_send": false,
+  "input_sha256": "9f5786f4586d27591a09e3750870f940b324c56ddb4f56284f8bc19d9e46909d",
+  "input": {
+    "customer": "가상 고객 A, 야외 배송로봇 개발사",
+    "project": "개방된 야외 시험장에서 배송로봇 10대의 위치 추정 시제품 검토",
+    "quantity": 10,
+    "budget_krw": 10000000,
+    "target_accuracy_cm": 2,
+    "environment": "open_sky",
+    "interface": "UART",
+    "delivery_weeks": 6,
+    "notes": "정확도는 고객 목표이며 보장 성능이 아니다. 현장시험과 보정정보 수신 조건을 먼저 확인한다. 고객과 모든 수치는 교육용 가정이다."
+  },
+  "stages": {
+    "intake": {
+      "status": "complete",
+      "normalized_request": {
+        "customer": "가상 고객 A, 야외 배송로봇 개발사",
+        "project": "개방된 야외 시험장에서 배송로봇 10대의 위치 추정 시제품 검토",
+        "quantity": 10,
+        "budget_krw": 10000000,
+        "target_accuracy_cm": 2,
+        "environment": "open_sky",
+        "interface": "UART",
+        "delivery_weeks": 6,
+        "notes": "정확도는 고객 목표이며 보장 성능이 아니다. 현장시험과 보정정보 수신 조건을 먼저 확인한다. 고객과 모든 수치는 교육용 가정이다."
+      },
+      "missing_fields": [],
+      "questions": [],
+      "evidence": [
+        "input.customer",
+        "input.project",
+        "input.quantity",
+        "input.budget_krw",
+        "input.target_accuracy_cm",
+        "input.environment",
+        "input.interface",
+        "input.delivery_weeks"
+      ],
+      "notice": "정확도와 납기는 고객의 희망조건이며 공급자의 보장값이 아니다."
+    },
+    "technical": {
+      "status": "draft",
+      "items": [
+        {
+          "product_id": "DEMO-GNSS",
+          "quantity": 10
+        },
+        {
+          "product_id": "DEMO-ANT",
+          "quantity": 10
+        }
+      ],
+      "service_ids": [
+        "DEMO-INTEGRATION",
+        "DEMO-FIELDTEST"
+      ],
+      "target_accuracy_cm": 2,
+      "performance_status": "unverified",
+      "questions": [
+        "보정정보 수신 방식과 이용료를 확인해야 합니다.",
+        "현장시험에서 목표 정확도와 가용성을 검증해야 합니다.",
+        "실제 공급 가능 납기와 인증 요건을 담당자가 확인해야 합니다."
+      ],
+      "evidence": [
+        "input.environment",
+        "input.interface",
+        "input.quantity",
+        "input.target_accuracy_cm",
+        "catalog.products.DEMO-GNSS",
+        "catalog.products.DEMO-ANT"
+      ],
+      "notice": "구성 후보이며 2cm 등 특정 정확도를 보장하지 않는다. 보정정보 이용료와 추가 인증비는 견적 범위에서 제외했다."
+    },
+    "finance": {
+      "status": "draft",
+      "lines": [
+        {
+          "id": "DEMO-GNSS",
+          "name": "가상 GNSS 수신기",
+          "quantity": 10,
+          "unit_price_krw": 450000,
+          "amount_krw": 4500000,
+          "cost_krw": 3300000
+        },
+        {
+          "id": "DEMO-ANT",
+          "name": "가상 GNSS 안테나",
+          "quantity": 10,
+          "unit_price_krw": 80000,
+          "amount_krw": 800000,
+          "cost_krw": 600000
+        },
+        {
+          "id": "DEMO-INTEGRATION",
+          "name": "시제품 통합 지원",
+          "quantity": 1,
+          "unit_price_krw": 2000000,
+          "amount_krw": 2000000,
+          "cost_krw": 1200000
+        },
+        {
+          "id": "DEMO-FIELDTEST",
+          "name": "현장 검증 설계와 시험 지원",
+          "quantity": 1,
+          "unit_price_krw": 1000000,
+          "amount_krw": 1000000,
+          "cost_krw": 600000
+        }
+      ],
+      "subtotal_krw": 8300000,
+      "total_krw": 8300000,
+      "estimated_variable_cost_krw": 5700000,
+      "contribution_krw": 2600000,
+      "contribution_margin_percent": 31.33,
+      "budget_krw": 10000000,
+      "budget_basis": "공급가 기준",
+      "within_budget": true,
+      "budget_gap_krw": 0,
+      "evidence": [
+        "technical.items",
+        "catalog.products",
+        "catalog.services",
+        "input.budget_krw"
+      ],
+      "notice": "세금과 배송비를 포함하지 않은 과제용 가상 금액이다. 고정비와 영업비는 기여이익에서 차감하지 않았다."
+    },
+    "proposal": {
+      "status": "draft",
+      "customer": "가상 고객 A, 야외 배송로봇 개발사",
+      "project": "개방된 야외 시험장에서 배송로봇 10대의 위치 추정 시제품 검토",
+      "scope": "가상 GNSS 구성요소와 시제품 통합 및 현장검증 지원",
+      "quantity": 10,
+      "quote_subtotal_krw": 8300000,
+      "quote_total_krw": 8300000,
+      "exclusions": [
+        "보정정보 서비스 이용료",
+        "양산 및 인증 비용",
+        "실제 현장 성능과 납기 확약"
+      ],
+      "next_action": "누락정보 및 기술조건 확인 후 담당자의 검토와 승인을 요청한다.",
+      "approval": "pending",
+      "external_send": false,
+      "evidence": [
+        "intake.normalized_request",
+        "technical.items",
+        "technical.questions",
+        "finance.lines"
+      ]
+    },
+    "review": {
+      "status": "ready_for_human_review",
+      "checks": [
+        {
+          "name": "필수 입력 확보",
+          "passed": true
+        },
+        {
+          "name": "카탈로그 내 구성 후보 존재",
+          "passed": true
+        },
+        {
+          "name": "공급가 예산 충족",
+          "passed": true
+        },
+        {
+          "name": "금액 산술 일치",
+          "passed": true
+        },
+        {
+          "name": "사람 승인 대기",
+          "passed": true
+        },
+        {
+          "name": "외부발송 없음",
+          "passed": true
+        }
+      ],
+      "human_approval": "pending",
+      "performance_validation": "pending",
+      "questions": [
+        "보정정보 수신 방식과 이용료를 확인해야 합니다.",
+        "현장시험에서 목표 정확도와 가용성을 검증해야 합니다.",
+        "실제 공급 가능 납기와 인증 요건을 담당자가 확인해야 합니다."
+      ],
+      "evidence": [
+        "intake",
+        "technical",
+        "finance",
+        "proposal"
+      ],
+      "notice": "자동검사는 입력 누락, 예산, 산술과 승인상태를 확인한다. 실제 제품 적합성과 AI 의견의 사실성은 담당자가 별도 검토한다."
+    }
+  },
+  "handoffs": [
+    {
+      "from": "customer",
+      "to": "intake",
+      "status": "complete",
+      "artifact": "01_intake.md",
+      "evidence": [
+        "input.customer",
+        "input.project",
+        "input.quantity",
+        "input.budget_krw",
+        "input.target_accuracy_cm",
+        "input.environment",
+        "input.interface",
+        "input.delivery_weeks"
+      ]
+    },
+    {
+      "from": "intake",
+      "to": "technical",
+      "status": "draft",
+      "artifact": "02_technical.md",
+      "evidence": [
+        "input.environment",
+        "input.interface",
+        "input.quantity",
+        "input.target_accuracy_cm",
+        "catalog.products.DEMO-GNSS",
+        "catalog.products.DEMO-ANT"
+      ]
+    },
+    {
+      "from": "technical",
+      "to": "finance",
+      "status": "draft",
+      "artifact": "03_finance.md",
+      "evidence": [
+        "technical.items",
+        "catalog.products",
+        "catalog.services",
+        "input.budget_krw"
+      ]
+    },
+    {
+      "from": "finance",
+      "to": "proposal",
+      "status": "draft",
+      "artifact": "04_proposal.md",
+      "evidence": [
+        "intake.normalized_request",
+        "technical.items",
+        "technical.questions",
+        "finance.lines"
+      ]
+    },
+    {
+      "from": "proposal",
+      "to": "review",
+      "status": "ready_for_human_review",
+      "artifact": "05_review.md",
+      "evidence": [
+        "intake",
+        "technical",
+        "finance",
+        "proposal"
+      ]
+    }
+  ],
+  "status": "ready_for_human_review",
+  "notice": "demo는 규칙 기반 오케스트레이션 시연이며 실제 AI를 호출하지 않는다."
+}
