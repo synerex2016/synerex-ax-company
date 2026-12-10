@@ -1,0 +1,7 @@
+{
+  "customer": "가상 고객 B",
+  "project": "로봇 위치 추정 상담",
+  "quantity": 5,
+  "environment": "mixed",
+  "notes": "예산, 정확도, 인터페이스, 납기 정보가 없는 예시"
+}
