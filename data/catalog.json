@@ -1,0 +1,14 @@
+{
+  "fictional": true,
+  "notice": "모든 제품명, 사양, 단가, 원가는 수업 과제용 가상 데이터이다. 씨너렉스의 실제 제품과 판매조건을 나타내지 않는다.",
+  "currency": "KRW",
+  "products": [
+    {"id": "DEMO-GNSS", "name": "가상 GNSS 수신기", "unit_price_krw": 450000, "unit_cost_krw": 330000, "interfaces": ["UART", "USB"], "description": "야외 위치 추정 평가용 구성요소. 특정 정확도 보장 없음"},
+    {"id": "DEMO-ANT", "name": "가상 GNSS 안테나", "unit_price_krw": 80000, "unit_cost_krw": 60000, "interfaces": [], "description": "수신기와 함께 사용하는 평가용 안테나"},
+    {"id": "DEMO-IMU", "name": "가상 IMU 모듈", "unit_price_krw": 150000, "unit_cost_krw": 100000, "interfaces": ["UART"], "description": "부분 차폐 구간의 센서융합 검토용. 성능은 현장검증 필요"}
+  ],
+  "services": [
+    {"id": "DEMO-INTEGRATION", "name": "시제품 통합 지원", "price_krw": 2000000, "cost_krw": 1200000},
+    {"id": "DEMO-FIELDTEST", "name": "현장 검증 설계와 시험 지원", "price_krw": 1000000, "cost_krw": 600000}
+  ]
+}
